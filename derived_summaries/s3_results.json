@@ -1,0 +1,293 @@
+{
+ "P3_main_cloglog_b_solid": {
+  "n": 24104,
+  "N": 8480,
+  "events": 4108,
+  "n_cols": 143,
+  "rank_full": true,
+  "has_const": true,
+  "est": 0.1787482680439298,
+  "se": 0.04007247298262915,
+  "ci_low": 0.1002076642265223,
+  "ci_high": 0.2572888718613373,
+  "p": 8.172104116285774e-06,
+  "exp_est": 1.19571970541858,
+  "exp_ci_low": 1.1054004463711078,
+  "exp_ci_high": 1.2934187050674464
+ },
+ "P3_main_logit_b_solid": {
+  "n": 24104,
+  "N": 8480,
+  "events": 4108,
+  "n_cols": 143,
+  "rank_full": true,
+  "has_const": true,
+  "est": 0.1980231198208431,
+  "se": 0.04602045294051878,
+  "ci_low": 0.10782468950520588,
+  "ci_high": 0.2882215501364803,
+  "p": 1.68548621426623e-05,
+  "exp_est": 1.2189905763395885,
+  "exp_ci_low": 1.1138524582434426,
+  "exp_ci_high": 1.3340528309719426
+ },
+ "P3_lag_cloglog": {
+  "n": 23928,
+  "N": 8480,
+  "events": 4078,
+  "n_cols": 143,
+  "rank_full": true,
+  "has_const": true,
+  "est": 0.128012358647707,
+  "se": 0.04012311840168612,
+  "ci_low": 0.04937249163296589,
+  "ci_high": 0.2066522256624481,
+  "p": 0.0014203236113012473,
+  "exp_est": 1.1365670490420177,
+  "exp_ci_low": 1.0506116219015422,
+  "exp_ci_high": 1.2295548897793742
+ },
+ "P3_lag_logit": {
+  "n": 23928,
+  "N": 8480,
+  "events": 4078,
+  "n_cols": 143,
+  "rank_full": true,
+  "has_const": true,
+  "est": 0.21891898328764192,
+  "se": 0.044970695497455214,
+  "ci_low": 0.13077803975291213,
+  "ci_high": 0.3070599268223717,
+  "p": 1.12712564362521e-06,
+  "exp_est": 1.2447304286352974,
+  "exp_ci_low": 1.139714781860527,
+  "exp_ci_high": 1.3594224314976147
+ },
+ "P3_M3_cloglog_b_solid": {
+  "n": 17706,
+  "N": 6150,
+  "events": 3063,
+  "n_cols": 157,
+  "rank_full": true,
+  "has_const": true,
+  "est": 0.175627265052116,
+  "se": 0.04689415533291793,
+  "ci_low": 0.08371640951416996,
+  "ci_high": 0.26753812059006205,
+  "p": 0.00018026123204257992,
+  "exp_est": 1.1919936781362421,
+  "exp_ci_low": 1.08732049633379,
+  "exp_ci_high": 1.30674344271773
+ },
+ "P3_M3_cloglog_lag": {
+  "n": 17579,
+  "N": 6150,
+  "events": 3043,
+  "n_cols": 157,
+  "rank_full": true,
+  "has_const": true,
+  "est": 0.15892209724612003,
+  "se": 0.04671126380757652,
+  "ci_low": 0.06736970251092073,
+  "ci_high": 0.2504744919813193,
+  "p": 0.0006684027746309179,
+  "exp_est": 1.172246621883466,
+  "exp_ci_low": 1.0696908724824281,
+  "exp_ci_high": 1.2846348210190708
+ },
+ "Cox_b_solid": {
+  "hr": 1.2016958628954575,
+  "se_log": 0.04713212476735495,
+  "ci_low": 1.0956595504951903,
+  "ci_high": 1.317994212935396,
+  "p": 9.688210329265909e-05,
+  "n": 24104,
+  "N": 8480,
+  "events": 4108,
+  "has_const": false,
+  "rank_full": true,
+  "note": "CoxPHFitter entry_col=start,duration=stop,cluster_col=ID12,strata=city; cumulative years since baseline; no intercept by construction (baseline hazard); covariates b_solid,b_cesd,age,female,urban,C(edu4); wave handled by time axis; converged"
+ },
+ "Cox_lag": {
+  "hr": 1.3149041352223827,
+  "se_log": 0.04219630981237803,
+  "ci_low": 1.2105327046316798,
+  "ci_high": 1.4282744102737681,
+  "p": 8.706396615593428e-11,
+  "n": 23928,
+  "N": 8480,
+  "events": 4078,
+  "has_const": false,
+  "rank_full": true,
+  "note": "same Cox; lag_solid_obs; start/stop from full d3 cumulative time; no intercept by construction; converged"
+ },
+ "Evalue_main_binary_OR": {
+  "OR": 1.24,
+  "CI": [
+   1.174,
+   1.31
+  ],
+  "E": [
+   1.4691469212141723,
+   1.3843237003187026
+  ],
+  "note": "城市聚类 logistic OR（Part2b S1）；sqrt(OR) 近似"
+ },
+ "Evalue_incident_OR": {
+  "OR": 1.2189905763395885,
+  "CI": [
+   1.1138524582434426,
+   1.3340528309719426
+  ],
+  "E": [
+   1.4430650708051385,
+   1.2971778827224956
+  ],
+  "note": "首次检出 logistic OR；sqrt(OR) 近似"
+ },
+ "Evalue_note": "未对 HR 计算 E-value：常见结局下 HR≈RR 不适用（R08 监督）；仅报两套 OR 的 E-value",
+ "flow_status": {
+  "all": {
+   "event": 4108,
+   "administrative_censor_2021": 2722,
+   "death_before_detection": 1019,
+   "in_roster_later_cesd_missing": 514,
+   "not_in_roster_later_lost": 486,
+   "no_followup_no_death": 413
+  },
+  "by_solid": {
+   "0.0": {
+    "administrative_censor_2021": 1609,
+    "death_before_detection": 475,
+    "event": 1809,
+    "in_roster_later_cesd_missing": 292,
+    "no_followup_no_death": 305,
+    "not_in_roster_later_lost": 388
+   },
+   "1.0": {
+    "administrative_censor_2021": 1113,
+    "death_before_detection": 544,
+    "event": 2299,
+    "in_roster_later_cesd_missing": 222,
+    "no_followup_no_death": 108,
+    "not_in_roster_later_lost": 98
+   }
+  },
+  "n_base": 9262,
+  "n_followup": 8480,
+  "zero_followup": 782,
+  "zero_followup_status": {
+   "no_followup_no_death": 413,
+   "death_before_detection": 369
+  }
+ },
+ "cause_specific_counts": {
+  "rows": 28879,
+  "persons": 9012,
+  "first_detection": 4108,
+  "death": 1019,
+  "person_waves_no_event": 23752
+ },
+ "CS_first_detection_cloglog": {
+  "hr": 1.1760517682145837,
+  "se_log": 0.040087908111381194,
+  "ci_low": 1.0871852458497435,
+  "ci_high": 1.2721822401476943,
+  "p": 5.228257542218621e-05,
+  "n": 28879,
+  "N": 9012,
+  "events_y": 4108,
+  "rank_full": true,
+  "has_const": true,
+  "note": "same risk set; death as competing event coded as censored (cause-specific for first detection); offset log interval years (2/2/3/2/1), no imonth FE"
+ },
+ "CS_death_cloglog": {
+  "hr": 1.0106672570993886,
+  "se_log": 0.08300877875295172,
+  "ci_low": 0.8589165982024156,
+  "ci_high": 1.189228740846947,
+  "p": 0.8982858809860913,
+  "n": 28879,
+  "N": 9012,
+  "events_y": 1019,
+  "rank_full": true,
+  "has_const": true,
+  "note": "death before first detection; first detection censored; offset log interval years; baseline exposure"
+ },
+ "IPCW_tv_model": {
+  "risk_rows": 66742,
+  "risk_persons": 16144,
+  "observed_rate_by_wave": {
+   "2013": 0.829,
+   "2015": 0.844,
+   "2018": 0.783,
+   "2020": 0.813,
+   "2021": 0.839
+  },
+  "p_min": 0.0322739859923111,
+  "p_max": 0.9817132726238089,
+  "cap": 3.182783389525257,
+  "ipcw_mean": 1.273905238607419,
+  "ipcw_p99": 3.1826869752362885,
+  "sw_mean": 1.0540620029720957,
+  "sw_max": 24.25943542277744,
+  "risk_rows_before_demo_drop": 66848,
+  "missing_and_notes": {
+   "b_cesd_rows": 7674,
+   "b_solid_rows": 869,
+   "b_solid_persons": 225,
+   "lag_cesd_rows": 2940,
+   "part3_intersection_persons": 8801,
+   "part3_intersection_rows": 36885,
+   "part3_followup_persons_in_intersection": 8480,
+   "part3_followup_rows_in_intersection": 36194,
+   "city_min_cell": 58,
+   "p_clip_min": 0.05,
+   "sw_gt10_rows": 4,
+   "sw_gt10_persons": 2,
+   "sw_gt10_weight_share": 0.0009736276374170165
+  },
+  "kish_ess_ipcw": 66569.25741919107
+ },
+ "IPCW_tv_GEE_ipcw": {
+  "est": 0.36570103618814065,
+  "se": 0.05809930149861389,
+  "ci_low": 0.25182849772392346,
+  "ci_high": 0.47957357465235784,
+  "p": 3.08563992179538e-10,
+  "n": 69592,
+  "N": 16515,
+  "has_const": true,
+  "rank_full": true,
+  "note": "GEE weights=case weights; robust SE does not include weight-estimation uncertainty"
+ },
+ "IPCW_tv_GEE_sw": {
+  "est": 0.37176295120649655,
+  "se": 0.05805723512962075,
+  "ci_low": 0.25797286131046626,
+  "ci_high": 0.48555304110252684,
+  "p": 1.5196722834547097e-10,
+  "n": 69592,
+  "N": 16515,
+  "has_const": true,
+  "rank_full": true,
+  "note": "GEE weights=case weights; robust SE does not include weight-estimation uncertainty"
+ },
+ "meta": {
+  "generated": "2026-12-17 01:34:10",
+  "elapsed_s": 32.1,
+  "software": "statsmodels 0.14.6 GEE/GLM; lifelines CoxPHFitter 0.30"
+ },
+ "Evalue_GEE_primary_OR": {
+  "OR": 1.144,
+  "CI": [
+   1.098,
+   1.191
+  ],
+  "E": [
+   1.3423808291286128,
+   1.2717858523097416
+  ],
+  "note": "主报二分类 OR（GEE logit exchangeable，个体聚类）；sqrt(OR) 近似"
+ }
+}

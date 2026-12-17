@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Cite this analysis code and derived summary package together with the associated manuscript."
+title: "Analysis code and derived summary outputs for: Household solid cooking fuel use across survey waves and depressive symptoms among middle-aged and older adults in China (v5.2)"
+type: software
+authors:
+  - family-names: Kong
+    given-names: Huifei
+  - family-names: Qian
+    given-names: Xiaoli
+  - family-names: Wang
+    given-names: Jiabing
+  - family-names: Ma
+    given-names: Chenyang
+  - family-names: Jiang
+    given-names: Longfang
+version: "5.2"
+date-released: "2026-12-17"
+license: MIT
+repository-code: "https://github.com/chenyang666892/charls-solid-fuel-depression"
+keywords:
+  - CHARLS
+  - household air pollution
+  - solid cooking fuel
+  - depressive symptoms
+  - reproducibility

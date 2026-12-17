@@ -1,0 +1,13 @@
+{
+ "overall_chi2": 59.79771968293162,
+ "overall_df": 3,
+ "overall_p": 6.493237187940163e-13,
+ "nonlinear_chi2": 10.914371640845335,
+ "nonlinear_df": 2,
+ "nonlinear_p": 0.004265542873578598,
+ "n": 54687,
+ "N": 15088,
+ "has_const": false,
+ "rank_full": true,
+ "note": "cr(x, df=3)-1 basis (spans constant; no added intercept); GEE exchangeable; overall = all 3 spline terms = 0; nonlinear = 2nd/3rd terms = 0; adjusted age, urban, female, n_obs_prior + edu4/wave/imonth/city FE"
+}

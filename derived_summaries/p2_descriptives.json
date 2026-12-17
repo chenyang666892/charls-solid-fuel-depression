@@ -1,0 +1,77 @@
+{
+ "n_records": 69592,
+ "n_participants": 16515,
+ "cities": 125,
+ "provinces": 28,
+ "followup": {
+  "definition": "first included interview month to last included interview month (per participant)",
+  "median_years": 9.9,
+  "iqr": [
+   5.1,
+   10.0
+  ],
+  "total_person_years": 128122,
+  "mean_years": 7.76,
+  "waves_mean": 4.21
+ },
+ "cesd_ge10": {
+  "records_n": 25088,
+  "records_pct": 36.1,
+  "participants_n": 10610,
+  "participants_pct": 64.2
+ },
+ "missing_cesd": {
+  "excluded": {
+   "records": 13133,
+   "participants": 7609,
+   "age_mean": 67.8,
+   "age_sd": 11.7,
+   "female_n": 7380,
+   "female_pct": 56.2,
+   "urban_n": 4671,
+   "urban_pct": 35.6,
+   "illiterate_n": 5675,
+   "illiterate_pct": 43.2,
+   "edu_n": {
+    "1": 5675,
+    "2": 4646,
+    "3": 1818,
+    "4": 994
+   },
+   "solid_n_known": 5326,
+   "solid_denom": 12834,
+   "solid_pct": 41.5
+  },
+  "included": {
+   "records": 69592,
+   "participants": 16515,
+   "age_mean": 62.7,
+   "age_sd": 9.0,
+   "female_n": 35843,
+   "female_pct": 51.5,
+   "urban_n": 26162,
+   "urban_pct": 37.6,
+   "illiterate_n": 16663,
+   "illiterate_pct": 23.9,
+   "edu_n": {
+    "1": 16663,
+    "2": 28267,
+    "3": 15688,
+    "4": 8974
+   },
+   "solid_n_known": 27948,
+   "solid_denom": 69592,
+   "solid_pct": 40.2
+  },
+  "smd": {
+   "age": 0.49,
+   "female": 0.09,
+   "urban": -0.04,
+   "illiterate": 0.42,
+   "solid": 0.03
+  },
+  "participants_overlap_included": 6982,
+  "after_missing_cesd_records": 70472,
+  "fuel_excluded_after_cesd": 880
+ }
+}

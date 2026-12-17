@@ -1,0 +1,83 @@
+{
+ "all": {
+  "n": 14734,
+  "age": "59.2 (9.6)",
+  "female": "51.9",
+  "edu": "26.4 / 39.6 / 21.0 / 12.9",
+  "urban": "40.6",
+  "married": "87.5",
+  "smoke": "60.4 / 8.9 / 30.6",
+  "alcohol": "58.9 / 8.4 / 32.6",
+  "bmi": "5.6 / 44.2 / 24.5 / 9.4",
+  "comorb": "31.9 / 28.8 / 37.5",
+  "adl_iadl": "26.8",
+  "pce_med_iqr": "5458 (3105–9387)",
+  "asset_med_iqr": "3300 (1100–7600)",
+  "cesd": "8.4 (6.4)",
+  "cesd10": "37.1",
+  "missing": {
+   "smoking_3cat": 3,
+   "alcohol_3cat": 3,
+   "bmi_cat4": 2400,
+   "comorb12_cat": 274,
+   "adl_iadl_any": 140,
+   "pce_annual": 1949,
+   "asset_value": 75,
+   "married_2011": 0
+  }
+ },
+ "clean": {
+  "n": 6744,
+  "age": "58.3 (9.6)",
+  "female": "52.1",
+  "edu": "17.5 / 35.5 / 25.6 / 21.4",
+  "urban": "62.4",
+  "married": "88.0",
+  "smoke": "62.5 / 9.0 / 28.5",
+  "alcohol": "59.1 / 7.4 / 33.4",
+  "bmi": "3.8 / 38.2 / 26.3 / 10.5",
+  "comorb": "33.6 / 29.5 / 35.3",
+  "adl_iadl": "18.8",
+  "pce_med_iqr": "7095 (4206–11856)",
+  "asset_med_iqr": "4600 (1800–10712)",
+  "cesd": "7.0 (5.7)",
+  "cesd10": "27.7",
+  "missing": {
+   "smoking_3cat": 3,
+   "alcohol_3cat": 1,
+   "bmi_cat4": 1435,
+   "comorb12_cat": 108,
+   "adl_iadl_any": 79,
+   "pce_annual": 1068,
+   "asset_value": 40,
+   "married_2011": 0
+  }
+ },
+ "solid": {
+  "n": 7990,
+  "age": "60.0 (9.6)",
+  "female": "51.8",
+  "edu": "34.0 / 43.2 / 17.0 / 5.8",
+  "urban": "22.2",
+  "married": "87.0",
+  "smoke": "58.7 / 8.9 / 32.4",
+  "alcohol": "58.8 / 9.2 / 32.0",
+  "bmi": "7.2 / 49.3 / 22.9 / 8.5",
+  "comorb": "30.4 / 28.2 / 39.3",
+  "adl_iadl": "33.5",
+  "pce_med_iqr": "4490 (2630–7445)",
+  "asset_med_iqr": "2400 (700–5700)",
+  "cesd": "9.6 (6.6)",
+  "cesd10": "45.1",
+  "missing": {
+   "smoking_3cat": 0,
+   "alcohol_3cat": 2,
+   "bmi_cat4": 965,
+   "comorb12_cat": 166,
+   "adl_iadl_any": 61,
+   "pce_annual": 881,
+   "asset_value": 35,
+   "married_2011": 0
+  }
+ }
+}
