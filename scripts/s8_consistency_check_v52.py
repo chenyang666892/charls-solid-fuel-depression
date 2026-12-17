@@ -246,7 +246,7 @@ for s_ in ["[8,9]", "(CHARLS) 2011–2023 [10] and the CES-D-10 [11]", "MICE [12
 for s_ in ["Liang KY, Zeger SL", "van Buuren S.", "VanderWeele TJ", "von Elm E", "Robins JM", "Fine JP, Gray RJ", "Benjamini Y", "Mundlak Y", "Prentice RL", "Li N, Song Q", "Zhang X, Ding L", "Huang Y, Jin X", "Li Q, Wang X", "Balmes JR", "GBD 2019 Risk Factors Collaborators", "Block ML", "Miller AH"]:
     ck("P2 reference: " + s_, s_ in ms)
 ck("P2 no DOI pending claim", ("DOI pending" not in ms) and ("to be inserted" not in ms))
-ck("P2 data availability wording", "individual-level data cannot be redistributed" in ms and "Analysis code and derived summary outputs are available from the corresponding author on reasonable request" in ms)
+ck("P2 data availability wording", "individual-level data cannot be redistributed" in ms and "Analysis code and derived summary outputs are publicly available at https://github.com/chenyang666892/charls-solid-fuel-depression (release v5.2)" in ms)
 ck("P2 Data availability separate section", "## Data availability" in ms and "**Availability of data and materials:**" not in ms)
 ck("P2 S1 caption clarity", "The M0 core set comprises the baseline covariates in the left box" in sup)
 
