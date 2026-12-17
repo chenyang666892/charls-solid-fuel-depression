@@ -39,4 +39,5 @@ Python 3.9 (numpy, pandas, scipy, statsmodels 0.14.6, lifelines 0.30, patsy, mat
 ## Notes
 - Scripts read paths from environment variables and contain no personal paths. Set `CHARLS_BASE` to the directory containing the analytic CSV files (for example, your `10_climate_scan` folder), `CHARLS_PROJECT_ROOT` for `build_v4_cov_extra.py` (the folder containing `10_climate_scan/`), and `CHARLS_RAW_ZIP` to the CHARLS raw ZIP file; default values are `.` and `charls_raw.zip`. Scripts require the CHARLS release used in the manuscript (2011–2023, Wave 6, 2021–2023), which is not supplied here.
 - No outputs were changed after the v5.2 lock.
+- Public repository: https://github.com/chenyang666892/charls-solid-fuel-depression (release v5.2).
 - Repository DOI: **not yet minted**. This folder is prepared for deposit (e.g., Zenodo); after deposit, cite the repository name, version, DOI and URL in the manuscript Data Availability statement.
