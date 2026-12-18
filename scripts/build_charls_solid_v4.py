@@ -10,10 +10,12 @@ CHARLS 2011-2023 固体燃料 x 抑郁 —— v4 构建脚本（按 REF42 指导
                 cum_solid_incl  = 含当波；ns_cat_prior = 0/1/2/>=3
 """
 import os
+import json
 import zipfile, io
 import numpy as np
 import pandas as pd
 
+BASE = os.environ.get("CHARLS_BASE", ".")
 Z = os.environ.get("CHARLS_RAW_ZIP", "charls_raw.zip")
 z = zipfile.ZipFile(Z)
 
@@ -264,11 +266,16 @@ flow = {
     "both_nonmissing": int((an["cesd"].notna() & an["solid_cook"].notna()).sum()),
 }
 print(flow)
-an.to_csv("charls_cesd_2011_2023_v4_full.csv", index=False)
+an.to_csv(f"{BASE}/charls_cesd_2011_2023_v4_full.csv", index=False)
 print("saved charls_cesd_2011_2023_v4_full.csv", an.shape)
 
 # final analytic file: CES-D + solid_cook 非缺失
 an2 = an[an["cesd"].notna() & an["solid_cook"].notna()].copy()
-an2.to_csv("charls_cesd_2011_2023_v4_solid.csv", index=False)
+an2.to_csv(f"{BASE}/charls_cesd_2011_2023_v4_solid.csv", index=False)
 print("saved charls_cesd_2011_2023_v4_solid.csv", an2.shape, an2["ID12"].nunique())
+flow["final_analytic_records"] = int(len(an2))
+flow["final_analytic_persons"] = int(an2["ID12"].nunique())
+with open(f"{BASE}/flow_counts.json", "w", encoding="utf-8") as fh:
+    json.dump(flow, fh, ensure_ascii=False, indent=2)
+print("saved flow_counts.json", flow)
 print(an2.groupby("wave").agg(n=("ID12", "size"), cesd=("cesd", "mean")).round(2))

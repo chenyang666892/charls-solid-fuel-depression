@@ -189,13 +189,19 @@ def e_val(orv, lo):
     return float(e), float(el)
 
 
-R["Evalue_main_binary_OR"] = {"OR": 1.240, "CI": [1.174, 1.310], "E": e_val(1.240, 1.174), "note": "城市聚类 logistic OR（Part2b S1）；sqrt(OR) 近似"}
+R["Evalue_alt_citycl_logistic_OR"] = {"OR": 1.240, "CI": [1.174, 1.310], "E": e_val(1.240, 1.174), "note": "备选：城市聚类 logistic OR（Part2b S1）；sqrt(OR) 近似"}
 R["Evalue_incident_OR"] = {"OR": float(R["P3_main_logit_b_solid"]["exp_est"]), "CI": [float(R["P3_main_logit_b_solid"]["exp_ci_low"]), float(R["P3_main_logit_b_solid"]["exp_ci_high"])],
                            "E": e_val(R["P3_main_logit_b_solid"]["exp_est"], R["P3_main_logit_b_solid"]["exp_ci_low"]), "note": "首次检出 logistic OR；sqrt(OR) 近似"}
 # HR E-value as supplement using RR≈HR? use HR as RR approximation (not for common outcome; note)
-R["Evalue_note"] = "未对 HR 计算 E-value：常见结局下 HR≈RR 不适用（R08 监督）；仅报两套 OR 的 E-value"
+R["Evalue_note"] = "未对 HR 计算 E-value：常见结局下 HR≈RR 不适用（R08 监督）；仅报 OR 的 E-value"
+_s1 = json.load(open(f"{BASE}/s1_results.json", encoding="utf-8"))
+_g = _s1["S_logitGEE_exch"]
+R["Evalue_GEE_primary_OR"] = {"OR": float(_g["exp_est"]), "CI": [float(_g["exp_ci_low"]), float(_g["exp_ci_high"])],
+                              "E": e_val(float(_g["exp_est"]), float(_g["exp_ci_low"])),
+                              "note": "主报二分类 OR（GEE logit exchangeable，个体聚类）；sqrt(OR) 近似"}
+print("E-values", R["Evalue_GEE_primary_OR"], R["Evalue_incident_OR"], R["Evalue_alt_citycl_logistic_OR"])
 
-print("E-values", R["Evalue_main_binary_OR"], R["Evalue_incident_OR"])
+
 
 # ---------------- 4) death / LTFU flow & cause-specific hazards ----------------
 print("\n== flow / competing risk ==")

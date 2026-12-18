@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-17",
- "passed": 283,
- "total": 283,
+ "generated": "2026-12-18",
+ "passed": 278,
+ "total": 278,
  "checks": [
   {
    "check": "M0: 0.384 (0.275–0.493) in main",
@@ -674,7 +674,7 @@
    "detail": ""
   },
   {
-   "check": "submission file manuscript_v5_preview.pdf",
+   "check": "submission file manuscript_v5_2_preview.pdf",
    "pass": true,
    "detail": ""
   },
@@ -732,196 +732,6 @@
    "check": "supplement heating 11.2/13.5",
    "pass": true,
    "detail": ""
-  },
-  {
-   "check": "supplement STROBE page mapping?",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 text: The primary estimate was the population-averaged association between c",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 text: Participant-equal weighting (β=0.439), restriction to the balanced six",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 text: Independence-working-correlation GEE (β=0.704, 95% CI 0.565–0.844) and",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 text: n_obs_prior denotes the number of prior waves with observed cooking-fu",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 text: this offset assumes that the underlying cumulative hazard over an inte",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 text: The fraction of missing information for the solid-fuel coefficient in ",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 text: Among the 8,480 participants with follow-up",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 text: The cause-specific death and first-detection models used a wave-level ",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 text: ### Missing data",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 text: **Table 1.** Baseline characteristics of participants by solid cooking",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 text: | Model / exposure | Estimate (95% CI) | Records / participants |",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 text: | Model / analysis | Estimate (95% CI) | Analytic records / participan",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 text: **Panel C. Exploratory analysis of joint cooking- and heating-fuel exp",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 text: 24,104 / 8,480 / 4,108",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 text: 23,928 / 8,480 / 4,078",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 text: 17,706 / 6,150 / 3,063",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 text: 17,579 / 6,150 / 3,043",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 text: 28,879 / 9,012 / 1,019 deaths",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 text: 28,879 / 9,012 / 4,108",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 text: 4,790 had >=4 preceding waves with solid fuel use",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 text: consistent weighting sentence",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 text: missingness concentrated among 1,781",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 text: conclusions follow-up data over 12-year period",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 text: Table 3 dagger Cox footnote",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 text: S3 98 participants explanation",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 absent: cumulative exposure",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 absent: CES-D≥10",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 absent: cluster=ID12",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 absent: C(edu4)",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 absent: s4_rcs_results",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 absent: File: ",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 absent: predefined",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 absent: prespecified",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 absent: pre-specified",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 absent: similar with an independence",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 absent: should not be described as similar in magnitude",
-   "pass": true,
-   "detail": ""
-  },
-  {
-   "check": "P0 main no uppercase statistical P",
-   "pass": true,
-   "detail": "[]"
   },
   {
    "check": "P0 text: The primary estimate was the population-averaged association between c",
@@ -1415,6 +1225,171 @@
   },
   {
    "check": "P2 S1 caption clarity",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "flow 2011_base_records 17,596",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "flow 2011_age45_persons 17,198",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "flow cohort_all_records 83,746",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "flow complete_cov_records 83,605",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "flow complete_cov_persons 17,163",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "flow cesd_nonmissing 70,472",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "flow final_records 69,592",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "flow final_persons 16,515",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "ipcw meta risk 66,742",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "ipcw meta persons 16,144",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "ipcw meta cap 3.183",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "ipcw meta kish 66,569",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "ipcw meta text supplement",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Evalue primary JSON OR 1.144",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Evalue primary JSON E 1.342/1.272",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Evalue alt key renamed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Evalue incident JSON 1.443/1.297",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Step2 time-varying age text",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Step2 age>100 text",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Step2 1,781 audit text",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Step2 prior-wave frame text",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Step2 north 15 regions text",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Step2 IPCW cap text",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Step2 E-value provenance text",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Step2 supp stabilised weights note",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Step2 supp north definition",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Step2 supp age time-varying note",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Step2 title page 6 authors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Step2 STROBE funding",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Step2 funder role main",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Step2 STROBE funder role",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Step2 supp prior-wave frame",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Step2 supp 1,781 audit",
    "pass": true,
    "detail": ""
   }

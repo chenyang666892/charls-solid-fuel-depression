@@ -1,11 +1,13 @@
 # -*- coding: utf-8 -*-
 """Step 3 修订：按 Step 4 的逐波风险集重做 IPCW；PSU 只改方差汇总（sandwich）。"""
 import os
+import json
 import zipfile, io
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 
+BASE = os.environ.get("CHARLS_BASE", ".")
 Z = os.environ.get("CHARLS_RAW_ZIP", "charls_raw.zip")
 z = zipfile.ZipFile(Z)
 
@@ -38,8 +40,8 @@ for k, p, dc in [(2013, "CHARLS/CHARLS 第二波（2013）/Weights.dta", "INDV_L
     d = d[d.ID12.isin(coh)]
     st[k] = d.set_index("ID12")[dc]
 
-f = pd.read_csv("charls_cesd_2011_2023_v4_full.csv", dtype={"ID12": str})
-s = pd.read_csv("charls_cesd_2011_2023_v4_solid.csv", dtype={"ID12": str})
+f = pd.read_csv(f"{BASE}/charls_cesd_2011_2023_v4_full.csv", dtype={"ID12": str})
+s = pd.read_csv(f"{BASE}/charls_cesd_2011_2023_v4_solid.csv", dtype={"ID12": str})
 base = f[f.wave == 2011].set_index("ID12")[["age", "sex", "edu4", "urban", "cesd", "solid_cook"]].rename(
     columns={"age": "b_age", "cesd": "b_cesd", "solid_cook": "b_solid"})
 
@@ -80,5 +82,16 @@ s = s.merge(risk_df[["ID12", "wave", "ipcw", "sw"]], on=["ID12", "wave"], how="l
 print("missing ipcw in s (2013+):", s.loc[s.wave >= 2013, "ipcw"].isna().sum())
 s["ipcw"] = s.ipcw.fillna(1.0); s["sw"] = s.sw.fillna(1.0)
 print("Kish ESS ipcw", round(s.ipcw.sum() ** 2 / (s.ipcw ** 2).sum(), 0), "of", len(s))
-s.to_csv("charls_cesd_2011_2023_v4_solid_ipcw.csv", index=False)
+s.to_csv(f"{BASE}/charls_cesd_2011_2023_v4_solid_ipcw.csv", index=False)
+meta = {"risk_records": int(len(risk_df)), "risk_persons": int(risk_df["ID12"].nunique()),
+        "observed_rate": float(risk_df["observed"].mean()),
+        "p_min": float(risk_df["p"].min()), "p_max": float(risk_df["p"].max()),
+        "ipcw_cap": float(cap), "ipcw_mean": float(risk_df["ipcw"].mean()),
+        "ipcw_p99": float(risk_df["ipcw"].quantile(0.99)), "sw_max": float(risk_df["sw"].max()),
+        "kish_ess_ipcw": float(s["ipcw"].sum() ** 2 / (s["ipcw"] ** 2).sum()),
+        "n": int(len(s)), "N": int(s["ID12"].nunique()),
+        "note": "step3_redo.py baseline-predictor IPCW (older Step 3 sensitivity); the manuscript time-varying IPCW is in s3_results.json[IPCW_tv_model]"}
+with open(f"{BASE}/step3_ipcw_baseline_meta.json", "w", encoding="utf-8") as fh:
+    json.dump(meta, fh, ensure_ascii=False, indent=2)
 print("saved")
+print("saved step3_ipcw_baseline_meta.json", meta)

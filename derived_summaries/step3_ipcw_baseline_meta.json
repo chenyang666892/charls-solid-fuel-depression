@@ -1,0 +1,15 @@
+{
+  "risk_records": 66742,
+  "risk_persons": 16144,
+  "observed_rate": 0.8219412064367265,
+  "p_min": 0.22257837210884227,
+  "p_max": 0.9590366471756555,
+  "ipcw_cap": 2.078978558231733,
+  "ipcw_mean": 1.2388315637857257,
+  "ipcw_p99": 2.0789690144609314,
+  "sw_max": 3.5176314374032165,
+  "kish_ess_ipcw": 68244.53419684382,
+  "n": 69592,
+  "N": 16515,
+  "note": "step3_redo.py baseline-predictor IPCW (older Step 3 sensitivity); the manuscript time-varying IPCW is in s3_results.json[IPCW_tv_model]"
+}

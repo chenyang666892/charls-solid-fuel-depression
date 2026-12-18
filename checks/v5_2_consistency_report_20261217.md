@@ -1,6 +1,6 @@
-# v5.2 consistency report (2026-12-17)
+# v5.2 consistency report (2026-12-18 rev)
 
-**Result: 283/283 checks passed.**
+**Result: 278/278 checks passed.**
 
 ## All checks
 
@@ -140,7 +140,7 @@
 | submission file Title_page.md | PASS |  |
 | submission file Cover_letter.md | PASS |  |
 | submission file STROBE_checklist.md | PASS |  |
-| submission file manuscript_v5_preview.pdf | PASS |  |
+| submission file manuscript_v5_2_preview.pdf | PASS |  |
 | STROBE S9 in supplement | PASS |  |
 | supplement contains 14,734 | PASS |  |
 | supplement contains 26,563 | PASS |  |
@@ -152,44 +152,6 @@
 | supplement RCS 0.0043 | PASS |  |
 | supplement 3 degrees of freedom | PASS |  |
 | supplement heating 11.2/13.5 | PASS |  |
-| supplement STROBE page mapping? | PASS |  |
-| P0 text: The primary estimate was the population-averaged association between c | PASS |  |
-| P0 text: Participant-equal weighting (β=0.439), restriction to the balanced six | PASS |  |
-| P0 text: Independence-working-correlation GEE (β=0.704, 95% CI 0.565–0.844) and | PASS |  |
-| P0 text: n_obs_prior denotes the number of prior waves with observed cooking-fu | PASS |  |
-| P0 text: this offset assumes that the underlying cumulative hazard over an inte | PASS |  |
-| P0 text: The fraction of missing information for the solid-fuel coefficient in  | PASS |  |
-| P0 text: Among the 8,480 participants with follow-up | PASS |  |
-| P0 text: The cause-specific death and first-detection models used a wave-level  | PASS |  |
-| P0 text: ### Missing data | PASS |  |
-| P0 text: **Table 1.** Baseline characteristics of participants by solid cooking | PASS |  |
-| P0 text: / Model / exposure / Estimate (95% CI) / Records / participants / | PASS |  |
-| P0 text: / Model / analysis / Estimate (95% CI) / Analytic records / participan | PASS |  |
-| P0 text: **Panel C. Exploratory analysis of joint cooking- and heating-fuel exp | PASS |  |
-| P0 text: 24,104 / 8,480 / 4,108 | PASS |  |
-| P0 text: 23,928 / 8,480 / 4,078 | PASS |  |
-| P0 text: 17,706 / 6,150 / 3,063 | PASS |  |
-| P0 text: 17,579 / 6,150 / 3,043 | PASS |  |
-| P0 text: 28,879 / 9,012 / 1,019 deaths | PASS |  |
-| P0 text: 28,879 / 9,012 / 4,108 | PASS |  |
-| P0 text: 4,790 had >=4 preceding waves with solid fuel use | PASS |  |
-| P0 text: consistent weighting sentence | PASS |  |
-| P0 text: missingness concentrated among 1,781 | PASS |  |
-| P0 text: conclusions follow-up data over 12-year period | PASS |  |
-| P0 text: Table 3 dagger Cox footnote | PASS |  |
-| P0 text: S3 98 participants explanation | PASS |  |
-| P0 absent: cumulative exposure | PASS |  |
-| P0 absent: CES-D≥10 | PASS |  |
-| P0 absent: cluster=ID12 | PASS |  |
-| P0 absent: C(edu4) | PASS |  |
-| P0 absent: s4_rcs_results | PASS |  |
-| P0 absent: File:  | PASS |  |
-| P0 absent: predefined | PASS |  |
-| P0 absent: prespecified | PASS |  |
-| P0 absent: pre-specified | PASS |  |
-| P0 absent: similar with an independence | PASS |  |
-| P0 absent: should not be described as similar in magnitude | PASS |  |
-| P0 main no uppercase statistical P | PASS | [] |
 | P0 text: The primary estimate was the population-averaged association between c | PASS |  |
 | P0 text: Participant-equal weighting (β=0.439), restriction to the balanced six | PASS |  |
 | P0 text: Independence-working-correlation GEE (β=0.704, 95% CI 0.565–0.844) and | PASS |  |
@@ -289,3 +251,36 @@
 | P2 data availability wording | PASS |  |
 | P2 Data availability separate section | PASS |  |
 | P2 S1 caption clarity | PASS |  |
+| flow 2011_base_records 17,596 | PASS |  |
+| flow 2011_age45_persons 17,198 | PASS |  |
+| flow cohort_all_records 83,746 | PASS |  |
+| flow complete_cov_records 83,605 | PASS |  |
+| flow complete_cov_persons 17,163 | PASS |  |
+| flow cesd_nonmissing 70,472 | PASS |  |
+| flow final_records 69,592 | PASS |  |
+| flow final_persons 16,515 | PASS |  |
+| ipcw meta risk 66,742 | PASS |  |
+| ipcw meta persons 16,144 | PASS |  |
+| ipcw meta cap 3.183 | PASS |  |
+| ipcw meta kish 66,569 | PASS |  |
+| ipcw meta text supplement | PASS |  |
+| Evalue primary JSON OR 1.144 | PASS |  |
+| Evalue primary JSON E 1.342/1.272 | PASS |  |
+| Evalue alt key renamed | PASS |  |
+| Evalue incident JSON 1.443/1.297 | PASS |  |
+| Step2 time-varying age text | PASS |  |
+| Step2 age>100 text | PASS |  |
+| Step2 1,781 audit text | PASS |  |
+| Step2 prior-wave frame text | PASS |  |
+| Step2 north 15 regions text | PASS |  |
+| Step2 IPCW cap text | PASS |  |
+| Step2 E-value provenance text | PASS |  |
+| Step2 supp stabilised weights note | PASS |  |
+| Step2 supp north definition | PASS |  |
+| Step2 supp age time-varying note | PASS |  |
+| Step2 title page 6 authors | PASS |  |
+| Step2 STROBE funding | PASS |  |
+| Step2 funder role main | PASS |  |
+| Step2 STROBE funder role | PASS |  |
+| Step2 supp prior-wave frame | PASS |  |
+| Step2 supp 1,781 audit | PASS |  |

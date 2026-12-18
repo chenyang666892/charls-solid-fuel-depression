@@ -121,7 +121,7 @@
   "rank_full": true,
   "note": "same Cox; lag_solid_obs; start/stop from full d3 cumulative time; no intercept by construction; converged"
  },
- "Evalue_main_binary_OR": {
+ "Evalue_alt_citycl_logistic_OR": {
   "OR": 1.24,
   "CI": [
    1.174,
@@ -131,7 +131,7 @@
    1.4691469212141723,
    1.3843237003187026
   ],
-  "note": "城市聚类 logistic OR（Part2b S1）；sqrt(OR) 近似"
+  "note": "备选：城市聚类 logistic OR（Part2b S1）；sqrt(OR) 近似"
  },
  "Evalue_incident_OR": {
   "OR": 1.2189905763395885,
@@ -145,7 +145,19 @@
   ],
   "note": "首次检出 logistic OR；sqrt(OR) 近似"
  },
- "Evalue_note": "未对 HR 计算 E-value：常见结局下 HR≈RR 不适用（R08 监督）；仅报两套 OR 的 E-value",
+ "Evalue_note": "未对 HR 计算 E-value：常见结局下 HR≈RR 不适用（R08 监督）；仅报 OR 的 E-value",
+ "Evalue_GEE_primary_OR": {
+  "OR": 1.1437781028872007,
+  "CI": [
+   1.098002015507913,
+   1.1914626113314413
+  ],
+  "E": [
+   1.342060437351535,
+   1.271789166936104
+  ],
+  "note": "主报二分类 OR（GEE logit exchangeable，个体聚类）；sqrt(OR) 近似"
+ },
  "flow_status": {
   "all": {
    "event": 4108,
@@ -274,20 +286,8 @@
   "note": "GEE weights=case weights; robust SE does not include weight-estimation uncertainty"
  },
  "meta": {
-  "generated": "2026-12-17 01:34:10",
-  "elapsed_s": 32.1,
+  "generated": "2026-12-18 22:32:25",
+  "elapsed_s": 38.1,
   "software": "statsmodels 0.14.6 GEE/GLM; lifelines CoxPHFitter 0.30"
- },
- "Evalue_GEE_primary_OR": {
-  "OR": 1.144,
-  "CI": [
-   1.098,
-   1.191
-  ],
-  "E": [
-   1.3423808291286128,
-   1.2717858523097416
-  ],
-  "note": "主报二分类 OR（GEE logit exchangeable，个体聚类）；sqrt(OR) 近似"
  }
 }

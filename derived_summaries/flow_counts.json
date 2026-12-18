@@ -1,0 +1,14 @@
+{
+  "2011_base_records": 17596,
+  "2011_base_age45_records": 17198,
+  "2011_base_age45_persons": 17198,
+  "cohort_all_records": 83746,
+  "cohort_all_persons": 17198,
+  "complete_cov_records": 83605,
+  "complete_cov_persons": 17163,
+  "cesd_nonmissing": 70472,
+  "solidcook_nonmissing": 82426,
+  "both_nonmissing": 69592,
+  "final_analytic_records": 69592,
+  "final_analytic_persons": 16515
+}

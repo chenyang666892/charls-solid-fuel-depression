@@ -7,14 +7,16 @@ authors:
     given-names: Huifei
   - family-names: Qian
     given-names: Xiaoli
+  - family-names: Ni
+    given-names: Yihua
   - family-names: Wang
     given-names: Jiabing
   - family-names: Ma
     given-names: Chenyang
   - family-names: Jiang
     given-names: Longfang
-version: "5.2"
-date-released: "2026-12-17"
+version: "5.2.1"
+date-released: "2026-12-18"
 license: MIT
 repository-code: "https://github.com/chenyang666892/charls-solid-fuel-depression"
 keywords:

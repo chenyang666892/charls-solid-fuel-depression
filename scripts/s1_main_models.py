@@ -10,7 +10,7 @@ S1 主模型重跑（2026-12-17）
   - 亚组交互（sex、基线年龄<60/≥60、urban、north/south、wave） + BH-FDR + 分层估计
   - 敏感性：剔 2020–2023；iyear FE；二分类 GEE logit（exchangeable/independence）+ modified Poisson PR；
     协变量单项替换（iadl_no_cook_any / cardiometab6_cat / asset_q5）
-输出：10_climate_scan/s1_results.json
+输出：s1_results.json（位于 CHARLS_BASE）
 """
 import os
 import json, time, warnings

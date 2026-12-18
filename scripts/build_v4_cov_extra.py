@@ -7,7 +7,7 @@ S0：2011 基线协变量补取（CHARLS 2011 原始 zip → ID12 级 v4_cov_ext
     慢病按「未答项可能改变 0/1/≥2 分类时记缺失」
  3) 五分位切点固定在 v4_solid 的 16,515 名独立基线人员；消费剔除燃料/取暖费后称「非燃料人均消费」；
     缺失率按 16,515 人（每人一条 2011 基线值）计算；消费与资产都报覆盖率，不自动替换
-产物：10_climate_scan/v4_cov_extra.csv；04_专家讨论/剩余分析流水线_20261217/v4_cov_audit.md
+产物：v4_cov_extra.csv；v4_cov_audit.md
 """
 import os
 import zipfile, io, json
@@ -15,9 +15,9 @@ import numpy as np
 import pandas as pd
 
 Z = os.environ.get("CHARLS_RAW_ZIP", "charls_raw.zip")
-BASE = os.environ.get("CHARLS_PROJECT_ROOT", ".")
-OUT = f"{BASE}/10_climate_scan/v4_cov_extra.csv"
-AUDIT = f"{BASE}/04_专家讨论/剩余分析流水线_20261217/v4_cov_audit.md"
+BASE = os.environ.get("CHARLS_BASE", ".")
+OUT = f"{BASE}/v4_cov_extra.csv"
+AUDIT = f"{BASE}/v4_cov_audit.md"
 
 z = zipfile.ZipFile(Z)
 
@@ -34,7 +34,7 @@ def to12(s):
 
 
 # ---------- 0) v4_solid: 16,515 人（2011 基线） ----------
-v4 = pd.read_csv(f"{BASE}/10_climate_scan/charls_cesd_2011_2023_v4_solid.csv", dtype={"ID12": str})
+v4 = pd.read_csv(f"{BASE}/charls_cesd_2011_2023_v4_solid.csv", dtype={"ID12": str})
 v4["ID12"] = v4["ID12"].str.zfill(12)
 ids = np.sort(v4["ID12"].unique())
 base11 = v4[v4["wave"] == 2011].copy()
@@ -228,7 +228,7 @@ def dist(vals, label):
 
 lines = []
 lines.append("# v4 基线协变量审计（2011，v4_solid 16,515 名独立基线人员）\n")
-lines.append("生成：`10_climate_scan/build_v4_cov_extra.py`（S0；未跑回归/插补）。口径按 Gemini-4-Neon S0 指导 + GPT-6-Sol 监督修正。\n")
+lines.append("生成：`build_v4_cov_extra.py`（S0；未跑回归/插补）。口径按 Gemini-4-Neon S0 指导 + GPT-6-Sol 监督修正。\n")
 lines.append("## 1. 原始标签/单位核对\n")
 lines.append("- `da059` Smoke or Not（1 Yes / 2 No）；`da061` Still have(1)/Quit(2)；`da067` 过去一年饮酒频率（1 每月>1次 / 2 每月<1次 / 3 None）；`da069` 1 I never had a drink. / 2 used to drink <1/mo / 3 used to drink >1/mo。\n- `da007_1_`–`da007_14_`：高血压/血脂异常/糖尿病/癌症/慢肺病/肝病/心脏病/卒中/肾病/胃病/精神情绪/记忆相关/关节炎/哮喘（1 是 / 2 否）。\n- `db001`–`db009` 躯体活动力；`db010`–`db015` Katz ADL 6 项（穿衣/洗澡/吃饭/起床走动/如厕/控便）；`db016`–`db020` IADL 5 项（家务/做饭/购物/管钱/服药）。\n- `biomarkers.q i002` Height (cm), `ql002` Weight (kg), `qm002` 腰围。\n- `household_income`：GE006–GE008 **过去一周**（×52）；GE009_1–7 **过去一个月**（×12）；GE010_1–14 **过去一年**（×1）；-9999=记不清（按缺失处理）。GE009_3 燃料费与 GE010_3 取暖费剔除（称「非燃料人均消费」）。`ge004` 一起吃饭人数（户规模，>20 或 <1 → 缺失）。\n")
 
@@ -271,7 +271,7 @@ def smd(a, b):
     return (a.mean() - b.mean()) / np.sqrt(sp2) if sp2 > 0 else np.nan
 
 # baseline vars: 2011 record per person from v4_full (all 16,515 have a 2011 row), merged to cov_extra
-_v4f = pd.read_csv(f"{BASE}/10_climate_scan/charls_cesd_2011_2023_v4_full.csv", dtype={"ID12": str})
+_v4f = pd.read_csv(f"{BASE}/charls_cesd_2011_2023_v4_full.csv", dtype={"ID12": str})
 b11 = _v4f[_v4f["wave"] == 2011].drop_duplicates("ID12").merge(out, on="ID12", how="left")
 b11 = b11[b11["ID12"].isin(set(ids))].copy()
 b11["urban"] = pd.to_numeric(b11["urban"], errors="coerce")
@@ -301,7 +301,7 @@ lines.append(f"- 固体燃料（cook）逐波占比：" + str(v4.groupby("wave")
 lines.append("- **无 mixed 编码**：CHARLS 只问主要燃料；拆分只能是 clean/coal/biomass。\n")
 
 # ---- person flow computed from raw & v4 files ----
-v4f = pd.read_csv(f"{BASE}/10_climate_scan/charls_cesd_2011_2023_v4_full.csv", dtype={"ID12": str})
+v4f = pd.read_csv(f"{BASE}/charls_cesd_2011_2023_v4_full.csv", dtype={"ID12": str})
 _h_id = rd("CHARLS/CHARLS 第一波（2011）/health_status_and_functioning.dta", ["ID"])
 _w = rd("CHARLS/CHARLS 第一波（2011）/weight.dta", ["ID", "iyear"])
 _dem = rd("CHARLS/CHARLS 第一波（2011）/demographic_background.dta", ["ID", "ba002_1"])
@@ -322,13 +322,28 @@ lines.append(f"| 步骤 | n 条 | 人 |\n|---|---|---|\n| 2011 受访 | — | {n
 lines.append(f"- 人级去向：{n198:,} → {n_cov_p:,}（协变量缺失 −{n198-n_cov_p}）→ {n_cesd_p:,}（CES-D 缺失 −{n_cov_p-n_cesd_p}）→ {n_solid_p:,}（solid_cook 缺失 −{n_cesd_p-n_solid_p}）；合计 −{n198-n_solid_p} 人。\n")
 lines.append(f"- 新增协变量完整（7 项核心）：16,515 人中 {int(out['cov_complete_flag'].sum())} 人（{out['cov_complete_flag'].mean()*100:.1f}%）；扩展 10 项完整 {int(out['cov_ext_complete_flag'].sum())} 人（{out['cov_ext_complete_flag'].mean()*100:.1f}%）；BMI 缺失者 {int(out['bmi_miss_flag'].sum())} 人（{out['bmi_miss_flag'].mean()*100:.1f}%）。\n")
 # CES-D missing by wave in v4_full
-v4f = pd.read_csv(f"{BASE}/10_climate_scan/charls_cesd_2011_2023_v4_full.csv", dtype={"ID12": str})
+v4f = pd.read_csv(f"{BASE}/charls_cesd_2011_2023_v4_full.csv", dtype={"ID12": str})
 v4f["wave"] = pd.to_numeric(v4f["wave"])
 t = v4f.groupby("wave")["cesd"].agg(n="size", nmiss=lambda s: s.isna().sum())
 t["miss%"] = (t["nmiss"] / t["n"] * 100).round(2)
 lines.append("**v4_full 各波 CES-D 缺失率**\n")
 lines.append(t.to_markdown())
 lines.append("\n")
+
+# ---- 1,781 persons without a 2011 analytic record: raw missingness check (added 2026-12-18) ----
+_H = rd("CHARLS/CHARLS 第一波（2011）/health_status_and_functioning.dta", ["ID", "da059", "da061", "dc009"])
+_H["ID12"] = to12(_H["ID"])
+_H["da059"] = pd.to_numeric(_H["da059"], errors="coerce")
+_H["da061"] = pd.to_numeric(_H["da061"], errors="coerce")
+_Hm = _H.set_index("ID12")
+_ids2011 = set(v4.loc[v4["wave"] == 2011, "ID12"])
+_no2011 = sorted(set(ids) - _ids2011)
+_r = _Hm.reindex(_no2011)
+lines.append("\n**1,781 名无 2011 年分析记录者的原始缺失核查（2026-12-18）**\n")
+lines.append(f"- 1,781 人均在 2011 raw health 表：{int(_r.index.isin(_Hm.index).sum()):,}/{len(_no2011):,}；")
+lines.append(f"da061 缺失 {int(_r['da061'].isna().sum()):,}（其中 da059==1 且 da061 缺失 {int(((_r['da059']==1) & _r['da061'].isna()).sum()):,}）；")
+lines.append(f"dc009 缺失 {int(_r['dc009'].isna().sum()):,}（{_r['dc009'].isna().mean()*100:.1f}%）。属原始条目缺失，非 merge 错。")
+lines.append("- 与 v4_cov_extra 的 smoking_3cat 缺失 471 一致（453 + 18）。\n")
 
 open(AUDIT, "w", encoding="utf-8").write("\n".join(lines))
 print("saved", AUDIT)

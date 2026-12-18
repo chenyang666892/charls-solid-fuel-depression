@@ -4,7 +4,9 @@ import os
 import numpy as np
 import pandas as pd
 
-f = pd.read_csv("charls_cesd_2011_2023_v4_full.csv", dtype={"ID12": str}).sort_values(["ID12", "wave"]).reset_index(drop=True)
+BASE = os.environ.get("CHARLS_BASE", ".")
+
+f = pd.read_csv(f"{BASE}/charls_cesd_2011_2023_v4_full.csv", dtype={"ID12": str}).sort_values(["ID12", "wave"]).reset_index(drop=True)
 
 # baseline: 2011, CES-D<10, solid_cook nonmissing
 b = f[(f.wave == 2011) & (f.cesd < 10) & (f.solid_cook.notna())].copy()
@@ -57,7 +59,21 @@ for i, w in zip(obs.ID12, obs.wave):
 obs["lag_solid"] = arr_prev
 print("lag_solid missing:", int(obs.lag_solid.isna().sum()), "of", len(obs))
 
-obs.to_csv("charls_part3_incident_1.csv", index=False)
+# v1 file (42 columns; no interval-start exposure)
+assert obs.shape[1] == 42, obs.shape
+obs.to_csv(f"{BASE}/charls_part3_incident_1.csv", index=False)
 print("saved charls_part3_incident_1.csv", obs.shape, obs.ID12.nunique())
+
+# ---- v2: interval-start exposure (lag_solid_obs) ----
+obs["prev_solid_obs"] = obs.groupby("ID12")["solid_cook"].shift(1)
+obs.loc[first_mask, "prev_solid_obs"] = obs.loc[first_mask, "b_solid"]
+obs["lag_solid_obs"] = obs["prev_solid_obs"]
+assert len(obs) == 24104, len(obs)
+assert obs.shape[1] == 44, obs.shape
+assert int(obs["lag_solid_obs"].isna().sum()) == 176, int(obs["lag_solid_obs"].isna().sum())
+assert int(obs["lag_solid_obs"].notna().sum()) == 23928
+assert int(obs.loc[obs["lag_solid_obs"].notna(), "is_event"].sum()) == 4078
+obs.to_csv(f"{BASE}/charls_part3_incident_2.csv", index=False)
+print("saved charls_part3_incident_2.csv", obs.shape, obs.ID12.nunique())
 print("baseline persons:", len(ids), "with >=1 follow-up CESD:", obs.ID12.nunique())
 print("no follow-up:", len(ids) - obs.ID12.nunique())
